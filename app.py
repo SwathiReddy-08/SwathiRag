@@ -1,4 +1,3 @@
-
 import os
 
 import faiss
@@ -21,11 +20,11 @@ from langserve import add_routes
 # API KEY
 # ==========================================
 
-GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
+GOOGLE_API_KEY = os.getenv("GOOGLE_API_KEY")
 
-if not GEMINI_API_KEY:
+if not GOOGLE_API_KEY:
     raise RuntimeError(
-        "GEMINI_API_KEY is not configured. "
+        "GOOGLE_API_KEY is not configured. "
         "Add it in Render Environment Variables."
     )
 
@@ -36,7 +35,7 @@ if not GEMINI_API_KEY:
 
 llm = ChatGoogleGenerativeAI(
     model="gemini-3.1-flash-lite",
-    google_api_key=GEMINI_API_KEY,
+    google_api_key=GOOGLE_API_KEY,
     temperature=0,
 )
 
@@ -46,42 +45,62 @@ llm = ChatGoogleGenerativeAI(
 # ==========================================
 
 big_paragraph = """
-The Internet is a global system of interconnected computer networks that
-uses the Internet protocol suite (TCP/IP) to communicate between networks
-and devices. It is a network of networks that consists of private, public,
-academic, business, and government networks of local to global scope,
-linked by a broad array of electronic, wireless, and optical networking
-technologies.
+Name: Rahul Sharma
 
-The Internet carries a vast range of information resources and services,
-such as the inter-linked hypertext documents and applications of the World
-Wide Web, electronic mail, telephony, and file sharing.
+Age: 28
 
-The origins of the Internet date back to the development of packet switching
-and research commissioned by the United States Department of Defense in the
-1960s to enable time-sharing of computers. The primary precursor network,
-ARPANET, initially served as a backbone for interconnection of academic and
-research networks.
+City: Bengaluru, Karnataka
 
-The funding of the National Science Foundation Network, NSFNET, in the 1980s,
-as well as private commercial Internet service providers, led to worldwide
-participation in the development of new networking technologies and the
-merger of many networks.
+Education:
 
-The commercialization of the Internet in the mid-1990s marked a turning
-point in its expansion, as it began to permeate almost every aspect of
-modern human life.
+B.Tech in Computer Science from VIT Vellore (2019)
+MBA in Business Analytics from IIM Kozhikode (2023)
 
-Today, the Internet is a pervasive global information medium. Users
-communicate through electronic mail and share information and data. It
-supports applications including cloud computing, video conferencing,
-online gaming, and social media.
+Profession:
 
-The impact of the Internet on society has been profound, influencing
-commerce, education, government, healthcare, and daily communication.
-While it offers unprecedented access to information and facilitates global
-connectivity, it also presents challenges involving privacy, security, and
-the spread of misinformation.
+Senior Data Analyst at Infosys
+
+Experience:
+
+5 years in Data Analytics
+Worked on customer behavior analysis, predictive analytics, and business intelligence dashboards
+
+Skills:
+
+Python
+SQL
+Power BI
+Tableau
+Machine Learning
+LangChain
+FAISS
+Prompt Engineering
+
+Certifications:
+
+Google Data Analytics Professional Certificate
+Microsoft Power BI Data Analyst Associate
+
+Projects:
+
+Built an AI-powered Resume Screening System using LangChain and Gemini.
+Developed a RAG chatbot for company policy documents using FAISS.
+Created a Sales Forecasting model with 94% prediction accuracy.
+
+Hobbies:
+
+Reading technology blogs
+Playing badminton
+Photography
+
+Languages Known:
+
+English
+Hindi
+Kannada
+
+Career Goal:
+To become an AI Solutions Architect specializing in Generative AI applications.
 """.strip()
 
 
@@ -111,7 +130,7 @@ chunks = text_splitter.split_documents(documents)
 
 embeddings = GoogleGenerativeAIEmbeddings(
     model="models/gemini-embedding-001",
-    google_api_key=GEMINI_API_KEY,
+    google_api_key=GOOGLE_API_KEY,
 )
 
 embedding_dimension = len(
