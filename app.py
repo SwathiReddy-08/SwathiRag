@@ -45,16 +45,15 @@ llm = ChatGoogleGenerativeAI(
 # ==========================================
 
 big_paragraph = """
-Name: Rahul Sharma
+Name: Swathi
 
-Age: 28
+Age: 19
 
-City: Bengaluru, Karnataka
+City: Hyderabad
 
 Education:
 
-B.Tech in Computer Science from VIT Vellore (2019)
-MBA in Business Analytics from IIM Kozhikode (2023)
+B.Tech in Computer Science from MLRIT (2028
 
 Profession:
 
